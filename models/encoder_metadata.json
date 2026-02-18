@@ -1,0 +1,486 @@
+{
+  "q1": {
+    "categories": [
+      "Collaborative discussion to incorporate diverse perspectives",
+      "Creative brainstorming to generate innovative solutions",
+      "Research-driven investigation of existing solutions and best practices",
+      "Systematic analysis using established frameworks and methodologies"
+    ],
+    "feature_names": [
+      "q1_Collaborative discussion to incorporate diverse perspectives",
+      "q1_Creative brainstorming to generate innovative solutions",
+      "q1_Research-driven investigation of existing solutions and best practices",
+      "q1_Systematic analysis using established frameworks and methodologies"
+    ]
+  },
+  "q2": {
+    "categories": [
+      "Analyst who processes information and identifies patterns/insights",
+      "Implementer who translates concepts into practical actions",
+      "Innovator who introduces novel ideas and approaches",
+      "Quality controller who ensures standards and identifies potential issues",
+      "Strategic leader who establishes direction and coordinates efforts"
+    ],
+    "feature_names": [
+      "q2_Analyst who processes information and identifies patterns/insights",
+      "q2_Implementer who translates concepts into practical actions",
+      "q2_Innovator who introduces novel ideas and approaches",
+      "q2_Quality controller who ensures standards and identifies potential issues",
+      "q2_Strategic leader who establishes direction and coordinates efforts"
+    ]
+  },
+  "q4": {
+    "categories": [
+      "Adaptive pacing with alternating periods of intense work and reflective planning",
+      "Deadline-oriented with heightened productivity as time constraints approach",
+      "High-intensity multitasking across several concurrent projects",
+      "Methodical focus on completing one task thoroughly before moving to the next"
+    ],
+    "feature_names": [
+      "q4_Adaptive pacing with alternating periods of intense work and reflective planning",
+      "q4_Deadline-oriented with heightened productivity as time constraints approach",
+      "q4_High-intensity multitasking across several concurrent projects",
+      "q4_Methodical focus on completing one task thoroughly before moving to the next"
+    ]
+  },
+  "q5": {
+    "categories": [
+      "Conduct a thorough root cause analysis to develop a comprehensive solution",
+      "Consult with mentors, colleagues, or experts for guidance and alternate perspectives",
+      "Explore unconventional approaches that might circumvent the obstacle",
+      "Quickly pivot to alternative methods while maintaining the original objective",
+      "Step back to gain perspective before developing a revised approach"
+    ],
+    "feature_names": [
+      "q5_Conduct a thorough root cause analysis to develop a comprehensive solution",
+      "q5_Consult with mentors, colleagues, or experts for guidance and alternate perspectives",
+      "q5_Explore unconventional approaches that might circumvent the obstacle",
+      "q5_Quickly pivot to alternative methods while maintaining the original objective",
+      "q5_Step back to gain perspective before developing a revised approach"
+    ]
+  },
+  "q6": {
+    "categories": [
+      "Comprehensive reading of authoritative texts and written resources",
+      "Integrated learning combining multiple approaches",
+      "Interactive discussions, lectures, and verbal explanations",
+      "Practical application and hands-on experimentation",
+      "Visual representations (diagrams, infographics, video demonstrations)"
+    ],
+    "feature_names": [
+      "q6_Comprehensive reading of authoritative texts and written resources",
+      "q6_Integrated learning combining multiple approaches",
+      "q6_Interactive discussions, lectures, and verbal explanations",
+      "q6_Practical application and hands-on experimentation",
+      "q6_Visual representations (diagrams, infographics, video demonstrations)"
+    ]
+  },
+  "q8": {
+    "categories": [
+      "Application of established principles to specific situations (deductive reasoning)",
+      "Development of plausible explanations from limited information (abductive reasoning)",
+      "Integration of multiple variables and their interdependencies (systems thinking)",
+      "Recognition of patterns across examples to develop general theories (inductive reasoning)"
+    ],
+    "feature_names": [
+      "q8_Application of established principles to specific situations (deductive reasoning)",
+      "q8_Development of plausible explanations from limited information (abductive reasoning)",
+      "q8_Integration of multiple variables and their interdependencies (systems thinking)",
+      "q8_Recognition of patterns across examples to develop general theories (inductive reasoning)"
+    ]
+  },
+  "q9": {
+    "categories": [
+      "Connection-based systems highlighting relationships between concepts",
+      "Hierarchical structures with clear categories and relationships",
+      "Priority-based organization focusing on immediate applicability",
+      "Sequential ordering based on logical progression or timeline",
+      "Visual frameworks such as concept maps or process diagrams"
+    ],
+    "feature_names": [
+      "q9_Connection-based systems highlighting relationships between concepts",
+      "q9_Hierarchical structures with clear categories and relationships",
+      "q9_Priority-based organization focusing on immediate applicability",
+      "q9_Sequential ordering based on logical progression or timeline",
+      "q9_Visual frameworks such as concept maps or process diagrams"
+    ]
+  },
+  "q10": {
+    "categories": [
+      "Alignment with professional ethics and personal values",
+      "Assessment of practical outcomes and resource efficiency",
+      "Consideration of impact on stakeholders and team dynamics",
+      "Quantitative analysis of available data and evidence"
+    ],
+    "feature_names": [
+      "q10_Alignment with professional ethics and personal values",
+      "q10_Assessment of practical outcomes and resource efficiency",
+      "q10_Consideration of impact on stakeholders and team dynamics",
+      "q10_Quantitative analysis of available data and evidence"
+    ]
+  },
+  "q14": {
+    "categories": [
+      "Analytical tasks",
+      "Development work",
+      "Innovation challenges",
+      "Interface design",
+      "Optimization problems"
+    ],
+    "feature_names": [
+      "q14_Analytical tasks",
+      "q14_Development work",
+      "q14_Innovation challenges",
+      "q14_Interface design",
+      "q14_Optimization problems"
+    ]
+  },
+  "q15": {
+    "categories": [
+      "Application potential",
+      "Integration capabilities",
+      "Performance metrics",
+      "Technical architecture",
+      "User experience"
+    ],
+    "feature_names": [
+      "q15_Application potential",
+      "q15_Integration capabilities",
+      "q15_Performance metrics",
+      "q15_Technical architecture",
+      "q15_User experience"
+    ]
+  },
+  "q16": {
+    "categories": [
+      "Collaborative atmosphere emphasizing teamwork and knowledge sharing",
+      "Dynamic environment featuring diverse projects and adaptive priorities",
+      "Innovative setting encouraging experimentation and creative problem-solving",
+      "Structured environment with defined processes and clear expectations"
+    ],
+    "feature_names": [
+      "q16_Collaborative atmosphere emphasizing teamwork and knowledge sharing",
+      "q16_Dynamic environment featuring diverse projects and adaptive priorities",
+      "q16_Innovative setting encouraging experimentation and creative problem-solving",
+      "q16_Structured environment with defined processes and clear expectations"
+    ]
+  },
+  "q17": {
+    "categories": [
+      "Creating systems that significantly enhance efficiency or performance",
+      "Designing sustainable approaches addressing environmental or social challenges",
+      "Developing pioneering technologies that advance industry capabilities",
+      "Implementing solutions with direct positive impact on users or communities"
+    ],
+    "feature_names": [
+      "q17_Creating systems that significantly enhance efficiency or performance",
+      "q17_Designing sustainable approaches addressing environmental or social challenges",
+      "q17_Developing pioneering technologies that advance industry capabilities",
+      "q17_Implementing solutions with direct positive impact on users or communities"
+    ]
+  },
+  "q20": {
+    "categories": [
+      "Innovation focus and technological leadership",
+      "Professional autonomy and decision-making authority",
+      "Recognition systems for contributions and achievements",
+      "Supportive team dynamics and mentorship opportunities"
+    ],
+    "feature_names": [
+      "q20_Innovation focus and technological leadership",
+      "q20_Professional autonomy and decision-making authority",
+      "q20_Recognition systems for contributions and achievements",
+      "q20_Supportive team dynamics and mentorship opportunities"
+    ]
+  },
+  "q22": {
+    "categories": [
+      "Advanced professional (8+ years relevant experience)",
+      "Early career professional (0-3 years relevant experience)",
+      "Mid-level professional (4-7 years relevant experience)",
+      "Student/Academic preparation with limited professional experience"
+    ],
+    "feature_names": [
+      "q22_Advanced professional (8+ years relevant experience)",
+      "q22_Early career professional (0-3 years relevant experience)",
+      "q22_Mid-level professional (4-7 years relevant experience)",
+      "q22_Student/Academic preparation with limited professional experience"
+    ]
+  },
+  "q11": {
+    "values": [
+      "Biomedical & Health Technology (medical devices, health informatics, biotechnology applications)",
+      "Civil & Environmental Engineering (infrastructure development, sustainable design, urban systems)",
+      "Data Science & Analytics (statistical modeling, machine learning, business intelligence)",
+      "Hardware Engineering & Electronics (circuit design, embedded systems, telecommunications)",
+      "Mechanical & Physical Systems (product design, manufacturing processes, system optimization)",
+      "Software Development & Information Systems (programming, algorithms, application architecture)"
+    ],
+    "feature_names": [
+      "q11_Biomedical & Health Technology (medical devices, health informatics, biotechnology applications)",
+      "q11_Civil & Environmental Engineering (infrastructure development, sustainable design, urban systems)",
+      "q11_Data Science & Analytics (statistical modeling, machine learning, business intelligence)",
+      "q11_Hardware Engineering & Electronics (circuit design, embedded systems, telecommunications)",
+      "q11_Mechanical & Physical Systems (product design, manufacturing processes, system optimization)",
+      "q11_Software Development & Information Systems (programming, algorithms, application architecture)"
+    ]
+  },
+  "q21": {
+    "values": [
+      "Accessibility Standards",
+      "Algorithm Design",
+      "Analytics Tools",
+      "Biomaterials",
+      "Campaign Management",
+      "Client Management",
+      "Clinical Workflows",
+      "Cloud Infrastructure",
+      "Consumer Psychology",
+      "Content Strategy",
+      "Cryptography",
+      "Data Visualization",
+      "Device Integration",
+      "Domain Expertise",
+      "Environmental Modeling",
+      "Incident Response",
+      "Interaction Design",
+      "Machine Learning",
+      "Medical Instrumentation",
+      "Network Security",
+      "Penetration Testing",
+      "Process Optimization",
+      "Programming",
+      "Prototyping",
+      "Regulatory Compliance",
+      "Regulatory Frameworks",
+      "Remediation Techniques",
+      "Resource Allocation",
+      "Resource Management",
+      "Risk Assessment",
+      "Security Frameworks",
+      "Security Practices",
+      "Social Media Platforms",
+      "Statistical Analysis",
+      "Sustainable Design",
+      "System Architecture",
+      "Team Leadership",
+      "Testing Methodologies",
+      "User Research",
+      "Visual Design"
+    ],
+    "feature_names": [
+      "q21_Accessibility Standards",
+      "q21_Algorithm Design",
+      "q21_Analytics Tools",
+      "q21_Biomaterials",
+      "q21_Campaign Management",
+      "q21_Client Management",
+      "q21_Clinical Workflows",
+      "q21_Cloud Infrastructure",
+      "q21_Consumer Psychology",
+      "q21_Content Strategy",
+      "q21_Cryptography",
+      "q21_Data Visualization",
+      "q21_Device Integration",
+      "q21_Domain Expertise",
+      "q21_Environmental Modeling",
+      "q21_Incident Response",
+      "q21_Interaction Design",
+      "q21_Machine Learning",
+      "q21_Medical Instrumentation",
+      "q21_Network Security",
+      "q21_Penetration Testing",
+      "q21_Process Optimization",
+      "q21_Programming",
+      "q21_Prototyping",
+      "q21_Regulatory Compliance",
+      "q21_Regulatory Frameworks",
+      "q21_Remediation Techniques",
+      "q21_Resource Allocation",
+      "q21_Resource Management",
+      "q21_Risk Assessment",
+      "q21_Security Frameworks",
+      "q21_Security Practices",
+      "q21_Social Media Platforms",
+      "q21_Statistical Analysis",
+      "q21_Sustainable Design",
+      "q21_System Architecture",
+      "q21_Team Leadership",
+      "q21_Testing Methodologies",
+      "q21_User Research",
+      "q21_Visual Design"
+    ]
+  },
+  "target": {
+    "classes": [
+      "Biomedical Engineering",
+      "Cybersecurity",
+      "Data Science",
+      "Digital Marketing",
+      "Environmental Engineering",
+      "Project Management",
+      "Software Engineering",
+      "UX/UI Design"
+    ]
+  },
+  "career_info": {
+    "Software Engineering": {
+      "career_description": "Developing and maintaining software systems using programming, design patterns, and software architecture principles.",
+      "recommended_courses": "Computer Science Fundamentals|Advanced Programming|Software Design Patterns|DevOps Practices|Web Development",
+      "resource_categories": "Coding Bootcamps|Open Source Projects|Technical Certifications|Developer Communities"
+    },
+    "Digital Marketing": {
+      "career_description": "Promoting products and services using digital channels, analytics, and strategic content creation.",
+      "recommended_courses": "Marketing Analytics|Content Strategy|SEO/SEM Techniques|Social Media Marketing|Digital Campaign Management",
+      "resource_categories": "Marketing Certifications|Analytics Tools Training|Industry Conferences|Professional Communities"
+    },
+    "Data Science": {
+      "career_description": "A field focused on extracting insights from complex data using statistics, programming, and domain expertise.",
+      "recommended_courses": "Introduction to Machine Learning|Statistical Analysis|Python for Data Science|Big Data Technologies|Data Visualization",
+      "resource_categories": "Online Learning Platforms|Data Science Bootcamps|Industry Certifications|Professional Communities"
+    },
+    "Environmental Engineering": {
+      "career_description": "Developing solutions to environmental challenges like pollution control, waste management, and sustainable development.",
+      "recommended_courses": "Environmental Systems|Sustainable Design|Water Resources Management|Environmental Policy|Remediation Technologies",
+      "resource_categories": "Professional Certifications|Environmental Organizations|Research Institutions|Policy Forums"
+    },
+    "Project Management": {
+      "career_description": "Planning, executing, and overseeing projects to ensure they meet objectives within constraints of time, scope, and budget.",
+      "recommended_courses": "Project Management Methodologies|Risk Management|Team Leadership|Agile Practices|Resource Planning",
+      "resource_categories": "PMP Certification|Project Management Software Training|Leadership Seminars|Professional Associations"
+    },
+    "Cybersecurity": {
+      "career_description": "Protecting systems, networks, and programs from digital attacks and ensuring information security.",
+      "recommended_courses": "Network Security Fundamentals|Ethical Hacking|Security Compliance|Cryptography|Threat Analysis",
+      "resource_categories": "Security Certifications|Cyber Ranges|Security Conferences|Professional Networks"
+    },
+    "Biomedical Engineering": {
+      "career_description": "Applying engineering principles to medicine and biology for healthcare advancements and medical technologies.",
+      "recommended_courses": "Biomechanics|Medical Device Design|Biomedical Instrumentation|Regulatory Affairs|Clinical Engineering",
+      "resource_categories": "Professional Associations|Technical Certifications|Research Collaborations|Industry Conferences"
+    },
+    "UX/UI Design": {
+      "career_description": "Creating intuitive, accessible, and visually appealing digital interfaces with focus on user experience.",
+      "recommended_courses": "UI Fundamentals|User Research Methods|Interaction Design|Design Tools Mastery|Prototyping Techniques",
+      "resource_categories": "Design Bootcamps|Portfolio Development|User Experience Communities|Design Tools Training"
+    }
+  },
+  "model_columns": [
+    "q1_Collaborative discussion to incorporate diverse perspectives",
+    "q1_Creative brainstorming to generate innovative solutions",
+    "q1_Research-driven investigation of existing solutions and best practices",
+    "q1_Systematic analysis using established frameworks and methodologies",
+    "q2_Analyst who processes information and identifies patterns/insights",
+    "q2_Implementer who translates concepts into practical actions",
+    "q2_Innovator who introduces novel ideas and approaches",
+    "q2_Quality controller who ensures standards and identifies potential issues",
+    "q2_Strategic leader who establishes direction and coordinates efforts",
+    "q4_Adaptive pacing with alternating periods of intense work and reflective planning",
+    "q4_Deadline-oriented with heightened productivity as time constraints approach",
+    "q4_High-intensity multitasking across several concurrent projects",
+    "q4_Methodical focus on completing one task thoroughly before moving to the next",
+    "q5_Conduct a thorough root cause analysis to develop a comprehensive solution",
+    "q5_Consult with mentors, colleagues, or experts for guidance and alternate perspectives",
+    "q5_Explore unconventional approaches that might circumvent the obstacle",
+    "q5_Quickly pivot to alternative methods while maintaining the original objective",
+    "q5_Step back to gain perspective before developing a revised approach",
+    "q6_Comprehensive reading of authoritative texts and written resources",
+    "q6_Integrated learning combining multiple approaches",
+    "q6_Interactive discussions, lectures, and verbal explanations",
+    "q6_Practical application and hands-on experimentation",
+    "q6_Visual representations (diagrams, infographics, video demonstrations)",
+    "q8_Application of established principles to specific situations (deductive reasoning)",
+    "q8_Development of plausible explanations from limited information (abductive reasoning)",
+    "q8_Integration of multiple variables and their interdependencies (systems thinking)",
+    "q8_Recognition of patterns across examples to develop general theories (inductive reasoning)",
+    "q9_Connection-based systems highlighting relationships between concepts",
+    "q9_Hierarchical structures with clear categories and relationships",
+    "q9_Priority-based organization focusing on immediate applicability",
+    "q9_Sequential ordering based on logical progression or timeline",
+    "q9_Visual frameworks such as concept maps or process diagrams",
+    "q10_Alignment with professional ethics and personal values",
+    "q10_Assessment of practical outcomes and resource efficiency",
+    "q10_Consideration of impact on stakeholders and team dynamics",
+    "q10_Quantitative analysis of available data and evidence",
+    "q14_Analytical tasks",
+    "q14_Development work",
+    "q14_Innovation challenges",
+    "q14_Interface design",
+    "q14_Optimization problems",
+    "q15_Application potential",
+    "q15_Integration capabilities",
+    "q15_Performance metrics",
+    "q15_Technical architecture",
+    "q15_User experience",
+    "q16_Collaborative atmosphere emphasizing teamwork and knowledge sharing",
+    "q16_Dynamic environment featuring diverse projects and adaptive priorities",
+    "q16_Innovative setting encouraging experimentation and creative problem-solving",
+    "q16_Structured environment with defined processes and clear expectations",
+    "q17_Creating systems that significantly enhance efficiency or performance",
+    "q17_Designing sustainable approaches addressing environmental or social challenges",
+    "q17_Developing pioneering technologies that advance industry capabilities",
+    "q17_Implementing solutions with direct positive impact on users or communities",
+    "q20_Innovation focus and technological leadership",
+    "q20_Professional autonomy and decision-making authority",
+    "q20_Recognition systems for contributions and achievements",
+    "q20_Supportive team dynamics and mentorship opportunities",
+    "q22_Advanced professional (8+ years relevant experience)",
+    "q22_Early career professional (0-3 years relevant experience)",
+    "q22_Mid-level professional (4-7 years relevant experience)",
+    "q22_Student/Academic preparation with limited professional experience",
+    "q3",
+    "q7",
+    "q13_1",
+    "q13_2",
+    "q13_3",
+    "q13_4",
+    "q18",
+    "q19",
+    "q11_Biomedical & Health Technology (medical devices, health informatics, biotechnology applications)",
+    "q11_Civil & Environmental Engineering (infrastructure development, sustainable design, urban systems)",
+    "q11_Data Science & Analytics (statistical modeling, machine learning, business intelligence)",
+    "q11_Hardware Engineering & Electronics (circuit design, embedded systems, telecommunications)",
+    "q11_Mechanical & Physical Systems (product design, manufacturing processes, system optimization)",
+    "q11_Software Development & Information Systems (programming, algorithms, application architecture)",
+    "q21_Accessibility Standards",
+    "q21_Algorithm Design",
+    "q21_Analytics Tools",
+    "q21_Biomaterials",
+    "q21_Campaign Management",
+    "q21_Client Management",
+    "q21_Clinical Workflows",
+    "q21_Cloud Infrastructure",
+    "q21_Consumer Psychology",
+    "q21_Content Strategy",
+    "q21_Cryptography",
+    "q21_Data Visualization",
+    "q21_Device Integration",
+    "q21_Domain Expertise",
+    "q21_Environmental Modeling",
+    "q21_Incident Response",
+    "q21_Interaction Design",
+    "q21_Machine Learning",
+    "q21_Medical Instrumentation",
+    "q21_Network Security",
+    "q21_Penetration Testing",
+    "q21_Process Optimization",
+    "q21_Programming",
+    "q21_Prototyping",
+    "q21_Regulatory Compliance",
+    "q21_Regulatory Frameworks",
+    "q21_Remediation Techniques",
+    "q21_Resource Allocation",
+    "q21_Resource Management",
+    "q21_Risk Assessment",
+    "q21_Security Frameworks",
+    "q21_Security Practices",
+    "q21_Social Media Platforms",
+    "q21_Statistical Analysis",
+    "q21_Sustainable Design",
+    "q21_System Architecture",
+    "q21_Team Leadership",
+    "q21_Testing Methodologies",
+    "q21_User Research",
+    "q21_Visual Design"
+  ]
+}

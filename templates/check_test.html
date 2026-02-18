@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Engineering Career Assessment</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #a5b4fc;
+            --secondary: #14b8a6;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-light: #cbd5e1;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 30px 0;
+            border-radius: 10px 10px 0 0;
+            margin-top: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .intro {
+            background-color: white;
+            padding: 25px;
+            border-radius: 0 0 10px 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .assessment-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-light);
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .question:last-child {
+            border-bottom: none;
+        }
+        
+        .question h3 {
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+            font-size: 1.2rem;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 5px;
+            transition: background-color 0.2s;
+        }
+        
+        .option:hover {
+            background-color: var(--primary-light);
+            cursor: pointer;
+        }
+        
+        .option input[type="radio"] {
+            margin-top: 4px;
+        }
+        
+        .option label {
+            cursor: pointer;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: block;
+            margin: 30px auto 0;
+            box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(99, 102, 241, 0.4);
+        }
+        
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background-color: var(--gray-light);
+            border-radius: 4px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .slider-question {
+            margin-bottom: 25px;
+        }
+        
+        .slider-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        input[type="range"] {
+            width: 100%;
+            -webkit-appearance: none;
+            height: 10px;
+            border-radius: 5px;
+            background: var(--gray-light);
+            outline: none;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+        }
+        
+        .input-field {
+            padding: 12px 15px;
+            border: 1px solid var(--gray-light);
+            border-radius: 5px;
+            font-size: 1rem;
+            width: 100%;
+            transition: border-color 0.2s;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+        
+        .dropdown {
+            padding: 12px 15px;
+            border: 1px solid var(--gray-light);
+            border-radius: 5px;
+            font-size: 1rem;
+            width: 100%;
+            transition: border-color 0.2s;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            cursor: pointer;
+        }
+        
+        .dropdown:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+        
+        .rating-group {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        
+        .rating-item {
+            width: 48%;
+            margin-bottom: 15px;
+        }
+        
+        .rating-item label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .tags-input {
+            position: relative;
+        }
+        
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 10px;
+            border: 1px solid var(--gray-light);
+            border-radius: 5px;
+            min-height: 50px;
+        }
+        
+        .tag {
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 5px 10px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+        
+        .tag span {
+            margin-right: 5px;
+        }
+        
+        .tag button {
+            background: none;
+            border: none;
+            color: var(--primary-dark);
+            cursor: pointer;
+            font-size: 1rem;
+            line-height: 1;
+        }
+        
+        .tags-input input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 5px;
+            font-size: 1rem;
+        }
+        
+        .scale-items {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .scale-item {
+            cursor: pointer;
+        }
+        
+        .scale-item input {
+            display: none;
+        }
+        
+        .scale-item label {
+            display: block;
+            padding: 8px 0;
+            border-radius: 5px;
+            background-color: var(--gray-light);
+            transition: all 0.2s;
+        }
+        
+        .scale-item input:checked + label {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .interest-card {
+            border: 1px solid var(--gray-light);
+            border-radius: 8px;
+            padding: 15px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .interest-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .interest-card.selected {
+            border-color: var(--primary);
+            background-color: rgba(99, 102, 241, 0.1);
+        }
+        
+        .interest-card h4 {
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+        
+        .interest-card p {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .error-message {
+            color: var(--danger);
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-highlight {
+            border-left: 3px solid var(--danger) !important;
+            padding-left: 15px;
+        }
+        
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.8);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .spinner {
+            border: 5px solid var(--gray-light);
+            border-radius: 50%;
+            border-top: 5px solid var(--primary);
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .assessment-form {
+                padding: 20px;
+            }
+            
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .rating-item {
+                width: 100%;
+            }
+        }
+        /* result pop design */
+        .form-section {
+            margin-bottom: 30px;
+        }
+        .result-modal .modal-header {
+            background-color: #f8f9fa;
+        }
+        .result-modal .career-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0d6efd;
+            margin-bottom: 15px;
+        }
+        .result-modal .confidence {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        .result-modal .description {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .result-modal .list-section {
+            margin-bottom: 15px;
+        }
+        .result-modal .list-section h5 {
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        .result-modal .list-section ul {
+            padding-left: 20px;
+        }
+        .result-modal .btn-primary {
+            margin-top: 10px;
+        }
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        #loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            visibility: hidden;
+        }
+        .spinner-container {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p>Processing your assessment...</p>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>AI-Powered Engineering Career Assessment</h1>
+            <p>Discover Your Perfect Engineering Path</p>
+        </header>
+        
+        <div class="intro">
+            <p>Welcome to our innovative AI-Powered Career Assessment! Unlike traditional career guidance that relies on subjective assessments, our system uses advanced machine learning algorithms to analyze your unique personality traits, cognitive abilities, and work preferences.</p>
+            <br>
+            <p>Take your time with each question and answer honestly - there are no right or wrong answers! Upon completion, you'll receive a personalized career recommendation along with tailored resources to help you succeed in your chosen field.</p>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <form class="assessment-form" id="careerForm" action="/predict" method="POST">
+            <!-- Form ID for backend identification -->
+            <input type="hidden" name="formId" value="engineeringCareerAssessment">
+            <input type="hidden" name="formVersion" value="1.0">
+            
+            <!-- Personality Section -->
+            <h2 class="section-title">Personality & Work Style</h2>
+            
+           <!-- Question 1 - Radio -->
+           <div class="question" id="question-approach">
+            <h3>1. How do you typically approach a complex problem?</h3>
+            <div class="options">
+                <div class="option">
+                    <input type="radio" id="q1a" name="q1" value="analytical">
+                    <label for="q1a">Break it down systematically into smaller components</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q1b" name="q1" value="creative">
+                    <label for="q1b">Look for creative, unconventional solutions</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q1c" name="q1" value="collaborative">
+                    <label for="q1c">Discuss with others to gain different perspectives</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q1d" name="q1" value="research">
+                    <label for="q1d">Research existing solutions before attempting my own</label>
+                </div>
+            </div>
+            <div class="error-message" id="error-approach">Please select an approach to problem solving</div>
+        </div>
+        
+        <div class="question" id="question-teamRole">
+            <h3>2. In a team project, which role do you naturally gravitate towards?</h3>
+            <select class="dropdown" name="q2" id="teamRole">
+                <option value="">Select your preferred role</option>
+                <option value="leader">Team leader who coordinates everyone's efforts</option>
+                <option value="innovator">Idea generator who proposes new approaches</option>
+                <option value="analyst">Data analyst who processes information and finds patterns</option>
+                <option value="implementer">Practical implementer who executes the plans</option>
+                <option value="critic">Critical evaluator who identifies potential issues</option>
+            </select>
+            <div class="error-message" id="error-teamRole">Please select your preferred team role</div>
+        </div>
+        
+        <div class="question">
+            <h3>3. Rate your comfort level with ambiguity and uncertainty:</h3>
+            <div class="slider-container">
+                <input type="range" min="1" max="10" value="5" class="slider" name="ambiguityTolerance" id="ambiguityTolerance">
+                <div class="slider-labels">
+                    <span>Prefer structure and certainty</span>
+                    <span>Comfortable with ambiguity</span>
+                </div>
+            </div>
+            <input type="hidden" name="q3" id="ambiguityToleranceValue" value="5">
+        </div>
+
+        <div class="question" id="question-workPace">
+            <h3>4. How would you characterize your preferred work cadence when managing multiple responsibilities?</h3>
+            <div class="options">
+                <div class="option">
+                    <input type="radio" id="q4a" name="q4" value="fast">
+                    <label for="q4a">High-intensity multitasking across several concurrent projects</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q4b" name="q4" value="steady">
+                    <label for="q4b">Methodical focus on completing one task thoroughly before moving to the next</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q4c" name="q4" value="varied">
+                    <label for="q4c">Adaptive pacing with alternating periods of intense work and reflective planning</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q4d" name="q4" value="deadline">
+                    <label for="q4d">Deadline-oriented with heightened productivity as time constraints approach</label>
+                </div>
+            </div>
+            <div class="error-message" id="error-workPace">Please select your preferred work pace</div>
+        </div>
+        
+        <div class="question" id="question-obstacles">
+            <h3>5. When you encounter significant obstacles in a project or goal, how do you typically respond?</h3>
+            <div class="options">
+                <div class="option">
+                    <input type="radio" id="q5a" name="q5" value="analysis">
+                    <label for="q5a">Conduct a thorough root cause analysis to develop a comprehensive solution</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q5b" name="q5" value="unconventional">
+                    <label for="q5b">Explore unconventional approaches that might circumvent the obstacle</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q5c" name="q5" value="collaboration">
+                    <label for="q5c">Consult with mentors, colleagues, or experts for guidance and alternate perspectives</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q5d" name="q5" value="perspective">
+                    <label for="q5d">Step back to gain perspective before developing a revised approach</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q5e" name="q5" value="learning">
+                    <label for="q5e">Integrated learning combining multiple approaches</label>
+                </div>
+            </div>
+            <div class="error-message" id="error-obstacles">Please select your response to obstacles</div>
+        </div>
+        
+
+        <!-- Cognitive Abilities Section -->
+        <h2 class="section-title">Cognitive Abilities & Thinking Style</h2>
+        
+        <div class="question" id="question-learningStyle">
+            <h3>6. When acquiring complex new skills or knowledge, which learning method proves most effective for you?</h3>
+            <select class="dropdown" name="q6" id="learningStyle">
+                <option value="">Select your learning preference</option>
+                <option value="visual">Visual representations (diagrams, infographics, video demonstrations)</option>
+                <option value="reading">Comprehensive reading of authoritative texts and written resources</option>
+                <option value="auditory">Interactive discussions, lectures, and verbal explanations</option>
+                <option value="kinesthetic">Practical application and hands-on experimentation</option>
+                <option value="mixed">Integrated learning combining multiple approaches</option>
+            </select>
+            <div class="error-message" id="error-learningStyle">Please select your learning style</div>
+        </div>
+        
+        <div class="question">
+            <h3>7. How would you assess your capacity for abstract or conceptual thinking?</h3>
+            <div class="slider-container">
+                <input type="range" min="1" max="10" value="5" class="slider" name="abstractThinking" id="abstractThinking">
+                <div class="slider-labels">
+                    <span>Find it challenging</span>
+                    <span>Highly skilled</span>
+                </div>
+            </div>
+            <input type="hidden" name="q7" id="abstractThinkingValue" value="5">
+        </div>
+
+        <div class="question" id="question-logicalApproach">
+            <h3>8. When solving logical problems, which statement best describes your approach?</h3>
+            <div class="options">
+                <div class="option">
+                    <input type="radio" id="q8a" name="q8" value="deductive">
+                    <label for="q8a">I prefer using established rules and principles to reach conclusions (deductive reasoning)</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q8b" name="q8" value="inductive">
+                    <label for="q8b">I look for patterns in specific examples to form general principles (inductive reasoning)</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q8c" name="q8" value="abductive">
+                    <label for="q8c">I generate the most likely explanation based on limited information (abductive reasoning)</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q8d" name="q8" value="systems">
+                    <label for="q8d">I consider how all components interact within the whole system (systems thinking)</label>
+                </div>
+            </div>
+            <div class="error-message" id="error-logicalApproach">Please select your logical approach</div>
+        </div>
+        
+        <div class="question" id="question-infoOrganization">
+            <h3>9. When processing information for professional purposes, how do you prefer to organize it?</h3>
+            <div class="options">
+                <div class="option">
+                    <input type="radio" id="q9a" name="q9" value="hierarchical">
+                    <label for="q9a">Hierarchical structures with clear categories and relationships</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q9b" name="q9" value="visual">
+                    <label for="q9b">Visual frameworks such as concept maps or process diagrams</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q9c" name="q9" value="sequential">
+                    <label for="q9c">Sequential ordering based on logical progression or timeline</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q9d" name="q9" value="connection">
+                    <label for="q9d">Connection-based systems highlighting relationships between concepts</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q9e" name="q9" value="priority">
+                    <label for="q9e">Priority-based organization focusing on immediate applicability</label>
+                </div>
+            </div>
+            <div class="error-message" id="error-infoOrganization">Please select your information organization preference</div>
+        </div>
+        
+        <div class="question" id="question-decisionFactors">
+            <h3>10. In decision-making scenarios with professional implications, which factor typically guides your choices?</h3>
+            <select class="dropdown" name="q10" id="decisionFactors">
+                <option value="">Select your primary decision factor</option>
+                <option value="quantitative">Quantitative analysis of available data and evidence</option>
+                <option value="stakeholder">Consideration of impact on stakeholders and team dynamics</option>
+                <option value="ethical">Alignment with professional ethics and personal values</option>
+                <option value="practical">Assessment of practical outcomes and resource efficiency</option>
+                <option value="innovation">Potential for innovation and unique advantages</option>
+            </select>
+            <div class="error-message" id="error-decisionFactors">Please select your decision-making factor</div>
+        </div>
+        
+
+        <!-- Technical Interests Section -->
+        <h2 class="section-title">Technical Interests & Aptitudes</h2>
+        
+        <div class="question" id="question-interests">
+            <h3>11. Select the areas that interest you the most (choose up to 3):</h3>
+            <div class="card-grid">
+                <div class="interest-card" data-interest="software">
+                    <h4>Software & Programming</h4>
+                    <p>Coding, algorithms, app development</p>
+                    <input type="checkbox" name="q11" value="software" hidden>
+                </div>
+                <div class="interest-card" data-interest="hardware">
+                    <h4>Hardware & Electronics</h4>
+                    <p>Circuit design, robotics, embedded systems</p>
+                    <input type="checkbox" name="q11" value="hardware" hidden>
+                </div>
+                <div class="interest-card" data-interest="data">
+                    <h4>Data Analytics</h4>
+                    <p>Big data, machine learning, statistical analysis</p>
+                    <input type="checkbox" name="q11" value="data" hidden>
+                </div>
+                <div class="interest-card" data-interest="mechanical">
+                    <h4>Mechanical Systems</h4>
+                    <p>Machine design, fluid dynamics, thermodynamics</p>
+                    <input type="checkbox" name="q11" value="mechanical" hidden>
+                </div>
+                <div class="interest-card" data-interest="infrastructure">
+                    <h4>Infrastructure & Built Environment</h4>
+                    <p>Structures, transportation, urban planning</p>
+                    <input type="checkbox" name="q11" value="infrastructure" hidden>
+                </div>
+                <div class="interest-card" data-interest="biomedical">
+                    <h4>Biomedical Applications</h4>
+                    <p>Medical devices, biotechnology, healthcare systems</p>
+                    <input type="checkbox" name="q11" value="biomedical" hidden>
+                </div>
+            </div>
+            <div class="error-message" id="error-interests">Please select at least one interest area (maximum 3)</div>
+        </div>
+        
+        <div class="question">
+            <h3>12. Describe a significant technological advancement or innovation that inspires your professional interests</h3>
+            <input type="text" class="input-field" name="q12" id="techInspiration" placeholder="Describe a technology or engineering achievement that inspires you...">
+        </div>
+
+        <div class="question" id="question-ratings">
+            <h3>13. Rate your proficiency in the following areas:</h3>
+            <div class="rating-group">
+                <div class="rating-item" id="question-mathSkill">
+                    <label>Quantitative & Mathematical Modeling</label>
+                    <div class="scale-items">
+                        <div class="scale-item">
+                            <input type="radio" id="math1" name="q13_1" value="1">
+                            <label for="math1">1</label>
+                        </div>
+                        <div class="scale-item">
+                            <input type="radio" id="math2" name="q13_1" value="2">
+                            <label for="math2">2</label>
+                        </div>
+                        <div class="scale-item">
+                            <input type="radio" id="math3" name="q13_1" value="3">
+                            <label for="math3">3</label>
+                        </div>
+                        <div class="scale-item">
+                            <input type="radio" id="math4" name="q13_1" value="4">
+                            <label for="math4">4</label>
+                        </div>
+                        <div class="scale-item">
+                            <input type="radio" id="math5" name="q13_1" value="5">
+                            <label for="math5">5</label>
+                        </div>
+                    </div>
+                    <div class="error-message" id="error-mathSkill">Please rate your math skills</div>
+                </div>
+                <div class="rating-item" id="question-progSkill">
+                    <label>Programming/Coding</label>
+                    <div class="scale-items">
+                        <div class="scale-item">
+                            <input type="radio" id="prog1" name="q13_2" value="1">
+                            <label for="prog1">1</label>
+                        </div>
+                        <div class="scale-item">
+                            <input type="radio" id="prog2" name="q13_2" value="2">
+                            <label for="prog2">2</label>
+                        </div>
+                        <div class="scale-item">
+                            <input type="radio" id="prog3" name="q13_2" value="3">
+                            <label for="prog3">3</label>
+                        </div>
+                        <div class="scale-item">
+                            <input type="radio" id="prog4" name="q13_2" value="4">
+                            <label for="prog4">4</label>
+                        </div>
+                        <div class="scale-item">
+                            <input type="radio" id="prog5" name="q13_2" value="5">
+                            <label for="prog5">5</label>
+                        </div>
+                    </div>
+                    <div class="error-message" id="error-progSkill">Please rate your programming skills</div>
+                </div>
+                <div class="rating-item" id="question-designSkill">
+                    <label>Design & Creativity</label>
+                    <div class="scale-items">
+                        <div class="scale-item">
+                            <input type="radio" id="design1" name="q13_3" value="1">
+                            <label for="design1">1</label>
+                        </div>
+                        <div class="scale-item">
+                            <input type="radio" id="design2" name="q13_3" value="2">
+                            <label for="design2">2</label>
+                        </div>
+                        <div class="scale-item">
+                            <input type="radio" id="design3" name="q13_3" value="3">
+                            <label for="design3">3</label>
+                        </div>
+                        <div class="scale-item">
+                            <input type="radio" id="design4" name="q13_3" value="4">
+                            <label for="design4">4</label>
+                        </div>
+                        <div class="scale-item">
+                            <input type="radio" id="design5" name="q13_3" value="5">
+                            <label for="design5">5</label>
+                        </div>
+                    </div>
+                    <div class="error-message" id="error-designSkill">Please rate your design skills</div>
+                </div>
+                <div class="rating-item" id="question-commSkill">
+                    <label>Stakeholder Communication & Presentation</label>
+                    <div class="scale-items">
+                        <div class="scale-item">
+                            <input type="radio" id="comm1" name="q13_4" value="1">
+                            <label for="comm1">1</label>
+                        </div>
+                        <div class="scale-item">
+                            <input type="radio" id="comm2" name="q13_4" value="2">
+                            <label for="comm2">2</label>
+                        </div>
+                        <div class="scale-item">
+                            <input type="radio" id="comm3" name="q13_4" value="3">
+                            <label for="comm3">3</label>
+                        </div>
+                        <div class="scale-item">
+                            <input type="radio" id="comm4" name="q13_4" value="4">
+                            <label for="comm4">4</label>
+                        </div>
+                        <div class="scale-item">
+                            <input type="radio" id="comm5" name="q13_4" value="5">
+                            <label for="comm5">5</label>
+                        </div>
+                    </div>
+                    <div class="error-message" id="error-commSkill">Please rate your communication skills</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="question" id="question-challenges">
+            <h3>14. Which type of professional challenges do you find most intellectually stimulating?</h3>
+            <select class="dropdown" name="q14" id="challenges">
+                <option value="">Select your preference</option>
+                <option value="optimization">Optimization problems improving existing systems and processes</option>
+                <option value="innovation">Innovation challenges requiring novel approaches to unsolved problems</option>
+                <option value="analytical">Analytical tasks involving complex data interpretation and pattern recognition</option>
+                <option value="development">Development work transitioning conceptual designs to functional implementations</option>
+                <option value="interface">Interface design creating intuitive connections between technical systems and users</option>
+            </select>
+            <div class="error-message" id="error-challenges">Please select your preferred professional challenges</div>
+        </div>
+        
+        <div class="question" id="question-techEvaluation">
+            <h3>15. When evaluating emerging technologies or methodologies, which aspect most captures your professional interest?</h3>
+            <div class="options">
+                <div class="option">
+                    <input type="radio" id="q15a" name="q15" value="architecture">
+                    <label for="q15a">Technical architecture and underlying principles</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q15b" name="q15" value="application">
+                    <label for="q15b">Application potential across different contexts</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q15c" name="q15" value="performance">
+                    <label for="q15c">Performance metrics and efficiency considerations</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q15d" name="q15" value="experience">
+                    <label for="q15d">User experience and accessibility factors</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q15e" name="q15" value="integration">
+                    <label for="q15e">Integration capabilities with existing systems</label>
+                </div>
+            </div>
+            <div class="error-message" id="error-techEvaluation">Please select an aspect of technology evaluation</div>
+        </div>
+
+
+        <!-- Work Environment & Values -->
+        <h2 class="section-title">Work Environment & Values</h2>
+        
+        <div class="question" id="question-workEnvironment">
+            <h3>16. What type of organizational culture best supports your professional effectiveness?</h3>
+            <select class="dropdown" name="q16" id="workEnvironment">
+                <option value="">Select your ideal work environment</option>
+                <option value="structured">Structured with clear processes and guidelines</option>
+                <option value="flexible">Flexible with room for creativity and experimentation</option>
+                <option value="collaborative">Highly collaborative with frequent team interaction</option>
+                <option value="independent">Independent where I can focus deeply on tasks</option>
+                <option value="varied">Varied with a mix of different activities and settings</option>
+            </select>
+            <div class="error-message" id="error-workEnvironment">Please select your preferred work environment</div>
+        </div>
+        
+        <div class="question" id="question-engineeringImpact">
+            <h3>17. Which engineering outcome would be most personally satisfying to you?</h3>
+            <div class="options">
+                <div class="option">
+                    <input type="radio" id="q17a" name="q17" value="innovation">
+                    <label for="q17a">Creating innovative solutions that advance technology</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q17b" name="q17" value="efficiency">
+                    <label for="q17b">Optimizing systems for greater efficiency and performance</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q17c" name="q17" value="society">
+                    <label for="q17c">Solving problems that directly improve people's lives</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q17d" name="q17" value="sustainability">
+                    <label for="q17d">Developing sustainable solutions to environmental challenges</label>
+                </div>
+            </div>
+            <div class="error-message" id="error-engineeringImpact">Please select an engineering outcome</div>
+        </div>
+        
+        <div class="question">
+            <h3>18. How important is work-life balance in your career decisions?</h3>
+            <div class="slider-container">
+                <input type="range" min="1" max="10" value="5" class="slider" name="workLifeBalance" id="workLifeBalance">
+                <div class="slider-labels">
+                    <span>Willing to prioritize work when needed</span>
+                    <span>Strong preference for balance</span>
+                </div>
+            </div>
+            <input type="hidden" name="q18" id="workLifeBalanceValue" value="5">
+        </div>
+        
+        <div class="question" id="question-valueAlignment">
+            <h3>19. How important is alignment between organizational mission and your personal values?</h3>
+            <div class="slider-container">
+                <input type="range" min="1" max="10" value="5" class="slider" id="valueAlignment">
+                <div class="slider-labels">
+                    <span>Less important</span>
+                    <span>Extremely important</span>
+                </div>
+            </div>
+            <input type="hidden" name="q19" id="valueAlignmentValue" value="5">
+        </div>
+        
+        <div class="question" id="question-cultureElement">
+            <h3>20. Which element of workplace culture would most significantly influence your professional engagement?</h3>
+            <select class="dropdown" name="q20" id="cultureElement">
+                <option value="">Select your most valued element</option>
+                <option value="innovation">Innovation focus and technological leadership</option>
+                <option value="stability">Stability with transparent advancement pathways</option>
+                <option value="support">Supportive team dynamics and mentorship opportunities</option>
+                <option value="autonomy">Professional autonomy and decision-making authority</option>
+                <option value="recognition">Recognition systems for contributions and achievements</option>
+            </select>
+            <div class="error-message" id="error-cultureElement">Please select your preferred culture element</div>
+        </div>                     
+
+        <!-- Additional Information Section -->
+        <h2 class="section-title">Additional Information</h2>
+        
+        <div class="question">
+            <h3>21. What technical skills are you most interested in developing further? (List up to 5)</h3>
+            <div class="tags-input">
+                <div class="tags-container" id="skillsContainer">
+                    <input type="text" id="skillsInput" placeholder="Type a skill and press Enter">
+                </div>
+                <input type="hidden" name="q21" id="skillsHidden">
+            </div> 
+        </div> 
+        
+        <div class="question" id="question-experience">
+            <h3>22. What is your current level of engineering experience?</h3>
+            <div class="options">
+                <div class="option">
+                    <input type="radio" id="q22a" name="q22" value="student">
+                    <label for="q22a">Student/No professional experience yet</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q22b" name="q22" value="entry">
+                    <label for="q22b">Entry-level (0-2 years)</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q22c" name="q22" value="mid">
+                    <label for="q22c">Mid-level (3-5 years)</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q22d" name="q22" value="senior">
+                    <label for="q22d">Senior-level (6+ years)</label>
+                </div>
+            </div>
+            <div class="error-message" id="error-experience">Please select your experience level</div>
+        </div>
+
+        <div class="question">
+            <h3>23. What potential obstacles or challenges do you anticipate in your professional development path?</h3>
+            <textarea class="input-field" name="q23" id="developmentObstacles" rows="4" placeholder="Describe any potential obstacles or challenges..."></textarea>
+        </div>
+        
+        <div class="question" id="question-careerTrajectory">
+            <h3>24. Where do you envision your professional trajectory in 5-7 years?</h3>
+            <select class="dropdown" name="q24" id="careerTrajectory">
+                <option value="">Select your ideal professional trajectory</option>
+                <option value="specialist">Technical specialist with advanced expertise in a specific domain</option>
+                <option value="leader">Project or team leader with management responsibilities</option>
+                <option value="researcher">Research position advancing knowledge boundaries in the field</option>
+                <option value="entrepreneur">Entrepreneurial role developing new business ventures</option>
+                <option value="strategic">Strategic advisor guiding organizational direction and initiatives</option>
+            </select>
+            <div class="error-message" id="error-careerTrajectory">Please select your preferred career trajectory</div>
+        </div>        
+        
+        <div class="question">
+            <h3>25. Is there anything else you'd like us to consider in your assessment?</h3>
+            <textarea class="input-field" name="q25" id="additionalInfo" rows="4" placeholder="Any additional information you'd like to share..."></textarea>
+        </div>
+            <button type="submit" class="submit-btn" id="submitButton">Generate My Career Assessment</button>
+        </form>
+    </div>
+      <!-- Results Modal -->
+      <div class="modal fade result-modal" id="resultModal" tabindex="-1" aria-labelledby="resultModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="resultModalLabel">Your Career Recommendation</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="career-title" id="careerTitle"></div>
+                    <div class="confidence" id="confidence"></div>
+                    <div class="description" id="description"></div>
+                    
+                    <div class="list-section">
+                        <h5>Recommended Courses:</h5>
+                        <ul id="coursesList"></ul>
+                    </div>
+                    
+                    <div class="list-section">
+                        <h5>Helpful Resources:</h5>
+                        <ul id="resourcesList"></ul>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="window.print()">Print Results</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Loading Overlay -->
+    <div id="loading-overlay">
+        <div class="spinner-container">
+            <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-3 h5">Analyzing your responses...</p>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>    
+    <script>
+       
+       
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('careerForm');
+    const loadingOverlay = document.getElementById('loading-overlay');
+    const resultModal = new bootstrap.Modal(document.getElementById('resultModal'));
+    const progressBar = document.getElementById('progressBar');
+    const interestCards = document.querySelectorAll('.interest-card');
+
+    // Progress bar animation
+    window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY;
+        const fullHeight = document.body.scrollHeight - window.innerHeight;
+        progressBar.style.width = `${(scrollY / fullHeight) * 100}%`;
+    });
+
+    // Multi-select q11 interest cards
+    let selectedInterests = 0;
+    interestCards.forEach(card => {
+        card.addEventListener('click', function () {
+            const checkbox = this.querySelector('input[type="checkbox"]');
+            const isSelected = this.classList.contains('selected');
+
+            if (isSelected) {
+                this.classList.remove('selected');
+                checkbox.checked = false;
+                selectedInterests--;
+            } else if (selectedInterests < 3) {
+                this.classList.add('selected');
+                checkbox.checked = true;
+                selectedInterests++;
+            }
+        });
+    });
+
+    // Sync slider inputs with hidden numeric fields
+    ['ambiguityTolerance', 'abstractThinking', 'workLifeBalance', 'valueAlignment'].forEach(id => {
+        const slider = document.getElementById(id);
+        const hidden = document.getElementById(id + 'Value');
+        slider.addEventListener('input', () => {
+            hidden.value = slider.value;
+        });
+    });
+
+    // Tags input for q21 (skills)
+    const skillsInput = document.getElementById('skillsInput');
+    const skillsContainer = document.getElementById('skillsContainer');
+    const skillsHidden = document.getElementById('skillsHidden');
+    let skillsArray = [];
+
+    skillsInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && this.value.trim() !== '') {
+            e.preventDefault();
+            const skill = this.value.trim();
+            if (skillsArray.length < 5 && !skillsArray.includes(skill)) {
+                skillsArray.push(skill);
+                updateTags();
+                this.value = '';
+            }
+        }
+    });
+
+    function updateTags() {
+        skillsContainer.querySelectorAll('.tag').forEach(tag => tag.remove());
+        skillsArray.forEach(skill => {
+            const tag = document.createElement('div');
+            tag.className = 'tag';
+            tag.innerHTML = `<span>${skill}</span><button type="button" data-skill="${skill}">&times;</button>`;
+            tag.querySelector('button').onclick = () => {
+                skillsArray = skillsArray.filter(s => s !== skill);
+                updateTags();
+            };
+            skillsContainer.insertBefore(tag, skillsInput);
+        });
+        skillsHidden.value = JSON.stringify(skillsArray);
+    }
+
+    // Form validation
+    function validateForm() {
+        let valid = true;
+        document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('.question').forEach(el => el.classList.remove('error-highlight'));
+
+        const validations = [
+            ['q1', 'question-approach', 'error-approach', 'radio'],
+            ['q2', 'question-teamRole', 'error-teamRole', 'select'],
+            ['q4', 'question-workPace', 'error-workPace', 'radio'],
+            ['q5', 'question-obstacles', 'error-obstacles', 'radio'],
+            ['q6', 'question-learningStyle', 'error-learningStyle', 'select'],
+            ['q8', 'question-logicalApproach', 'error-logicalApproach', 'radio'],
+            ['q9', 'question-infoOrganization', 'error-infoOrganization', 'radio'],
+            ['q10', 'question-decisionFactors', 'error-decisionFactors', 'select'],
+            ['q11', 'question-interests', 'error-interests', 'checkbox'],
+            ['q13_1', 'question-mathSkill', 'error-mathSkill', 'radio'],
+            ['q13_2', 'question-progSkill', 'error-progSkill', 'radio'],
+            ['q13_3', 'question-designSkill', 'error-designSkill', 'radio'],
+            ['q13_4', 'question-commSkill', 'error-commSkill', 'radio'],
+            ['q14', 'question-challenges', 'error-challenges', 'select'],
+            ['q15', 'question-techEvaluation', 'error-techEvaluation', 'radio'],
+            ['q16', 'question-workEnvironment', 'error-workEnvironment', 'select'],
+            ['q17', 'question-engineeringImpact', 'error-engineeringImpact', 'radio'],
+            ['q20', 'question-cultureElement', 'error-cultureElement', 'select'],
+            ['q22', 'question-experience', 'error-experience', 'radio'],
+            ['q24', 'question-careerTrajectory', 'error-careerTrajectory', 'select']
+        ];
+
+        validations.forEach(([name, qId, errId, type]) => {
+            let isFilled = false;
+            if (type === 'radio' || type === 'checkbox') {
+                isFilled = !!document.querySelector(`input[name="${name}"]:checked`);
+            } else {
+                const el = form.querySelector(`[name="${name}"]`);
+                isFilled = el && el.value.trim() !== '';
+            }
+            if (!isFilled) {
+                document.getElementById(qId).classList.add('error-highlight');
+                document.getElementById(errId).style.display = 'block';
+                valid = false;
+            }
+        });
+
+        return valid;
+    }
+
+    // Submit form
+    form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    if (!validateForm()) return;
+
+    loadingOverlay.style.visibility = 'visible';
+
+    const formData = new FormData(form);
+
+    // Properly gather q11 (interests)
+    const checkboxes = document.querySelectorAll('input[type="checkbox"][name="q11"]:checked');
+    formData.delete('q11'); // Clean existing just in case
+    checkboxes.forEach(cb => formData.append('q11', cb.value));
+
+    // Properly handle q21 (skills) as pipe-separated string
+    formData.set('q21', skillsArray.join('|'));
+
+    try {
+        const res = await fetch('/predict', {
+            method: 'POST',
+            body: formData
+        });
+
+        if (!res.ok) throw new Error("Server Error");
+
+        const data = await res.json();
+        loadingOverlay.style.visibility = 'hidden';
+        
+        // Check if we have a careers array or a single career object
+        const careers = data.careers || [data];
+        
+        // Use the first career from the array (primary recommendation)
+        const primaryCareer = careers[0];
+        
+        document.getElementById('careerTitle').textContent = primaryCareer.career;
+        document.getElementById('confidence').textContent = `Match Confidence: ${primaryCareer.confidence}`;
+        document.getElementById('description').textContent = primaryCareer.description;
+
+        const coursesList = document.getElementById('coursesList');
+        coursesList.innerHTML = '';
+        primaryCareer.courses.forEach(course => {
+            const li = document.createElement('li');
+            li.textContent = course;
+            coursesList.appendChild(li);
+        });
+
+        const resourcesList = document.getElementById('resourcesList');
+        resourcesList.innerHTML = '';
+        primaryCareer.resources.forEach(resource => {
+            const li = document.createElement('li');
+            li.textContent = resource;
+            resourcesList.appendChild(li);
+        });
+
+        resultModal.show();
+    } catch (err) {
+        loadingOverlay.style.visibility = 'hidden';
+        alert("❌ Error generating prediction. Please try again.");
+        console.error(err);
+    }
+});
+});
+
+
+</script>
+</body>
+</html>
